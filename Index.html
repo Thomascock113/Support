@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Support – WBGT Fitness & Wetter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Support, Hilfe und Kontakt für WBGT Fitness & Wetter.">
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.6; margin: 0; color: #111; }
+    header, main, footer { max-width: 860px; margin: 0 auto; padding: 16px; }
+    header { border-bottom: 1px solid #ddd; }
+    h1, h2, h3 { line-height: 1.25; margin: 24px 0 8px; }
+    .notice { background:#f6f8fa; border:1px solid #e5e7eb; padding:12px; border-radius:8px; }
+    ul { padding-left: 18px; }
+    code { background:#f3f4f6; padding:2px 4px; border-radius:4px; }
+    a { color:#0a58ca; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { border-top: 1px solid #ddd; font-size: 14px; color:#555; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    form { display: grid; gap: 8px; }
+    input, textarea { width: 100%; padding: 10px; border:1px solid #ccc; border-radius:6px; font: inherit; }
+    button { padding: 10px 14px; border:1px solid #0a58ca; background:#0a58ca; color:#fff; border-radius:6px; cursor:pointer; }
+    button:hover { filter: brightness(0.95); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Support</h1>
+    <p class="notice">Diese Seite liefert Hilfe, Kontakt und bekannte Probleme für <strong>WBGT Fitness & Wetter</strong>.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="kontakt">
+      <h2 id="kontakt">Kontakt</h2>
+      <p>E-Mail: <a href="mailto:DEINE-EMAIL@BEISPIEL.DE">DEINE-EMAIL@BEISPIEL.DE</a></p>
+      <p>Antwortzeit: innerhalb von 3 Werktagen.</p>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">FAQ</h2>
+      <div class="grid">
+        <div>
+          <h3>Standort wird nicht erkannt</h3>
+          <ul>
+            <li>iOS: <code>Einstellungen &gt; Datenschutz &amp; Sicherheit &gt; Ortungsdienste</code> aktivieren.</li>
+            <li>App: Zugriffsrecht „Beim Verwenden der App“ erlauben.</li>
+            <li>App neu starten.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>WBGT wirkt unplausibel</h3>
+          <ul>
+            <li>Vergleiche Zeitstempel und Standort.</li>
+            <li>Prüfe Internetverbindung.</li>
+            <li>Hinweis: Daten kommen von Open-Meteo; Abweichungen sind möglich.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Vorhersage fehlt</h3>
+          <ul>
+            <li>Flugmodus ausschalten.</li>
+            <li>Hintergrundaktualisierung erlauben (optional).</li>
+            <li>Nochmal laden: In der App nach unten ziehen.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Benachrichtigungen</h3>
+          <ul>
+            <li><code>Einstellungen &gt; Mitteilungen &gt; App</code> prüfen.</li>
+            <li>Töne/Banner aktivieren.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="known">
+      <h2 id="known">Bekannte Probleme</h2>
+      <ul>
+        <li>Gelegentliche Verzögerungen der API-Antwort bei hoher Auslastung.</li>
+        <li>Abweichungen zwischen aktuellen WBGT-Werten und Kurzfrist-Prognosen möglich.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="meldung">
+      <h2 id="meldung">Fehler melden</h2>
+      <form onsubmit="return handleReport(event)">
+        <label>
+          E-Mail (optional)
+          <input type="email" id="email" placeholder="dein.name@example.com">
+        </label>
+        <label>
+          Betreff
+          <input type="text" id="subject" placeholder="Kurzbeschreibung des Problems" required>
+        </label>
+        <label>
+          Beschreibung
+          <textarea id="body" rows="6" placeholder="Schritte zur Reproduktion, erwartetes Verhalten, tatsächliches Verhalten" required></textarea>
+        </label>
+        <button type="submit">Bericht per E-Mail öffnen</button>
+      </form>
+      <script>
+        function handleReport(e){
+          e.preventDefault();
+          const email = document.getElementById('email').value.trim();
+          const subj = document.getElementById('subject').value.trim();
+          const body = document.getElementById('body').value.trim();
+          const to = 'DEINE-EMAIL@BEISPIEL.DE'; // anpassen
+          const hdr = email ? `Reporter: ${email}\n\n` : '';
+          const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent('[WBGT] ' + subj)}&body=${encodeURIComponent(hdr + body)}`;
+          window.location.href = mailto;
+          return false;
+        }
+      </script>
+    </section>
+
+    <section aria-labelledby="daten">
+      <h2 id="daten">Datenquelle</h2>
+      <p>Die App nutzt Wetterdaten von <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Angaben ohne Gewähr.</p>
+    </section>
+
+    <section aria-labelledby="links">
+      <h2 id="links">Recht</h2>
+      <ul>
+        <li><a href="https://DEINNAME.github.io/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a></li>
+        <li><a href="https://DEINNAME.github.io/impressum/" target="_blank" rel="noopener">Impressum</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="version">
+      <h2 id="version">Version</h2>
+      <p>App-Version: <span id="appver">—</span> • Seite: September 2025</p>
+      <script>
+        // Optional: statisch lassen oder per CI ersetzen
+        document.getElementById('appver').textContent = '1.0.0';
+      </script>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 WBGT Fitness & Wetter. Alle Rechte vorbehalten.</p>
+  </footer>
+</body>
+</html>
