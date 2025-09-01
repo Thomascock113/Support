@@ -32,7 +32,7 @@
   <main>
     <section aria-labelledby="kontakt">
       <h2 id="kontakt">Kontakt</h2>
-      <p>E-Mail: <a href="mailto:DEINE-EMAIL@BEISPIEL.DE">DEINE-EMAIL@BEISPIEL.DE</a></p>
+      <p>E-Mail: <a href="mailto:leo.rosskothen@icloud.com">leo.rosskothen@icloud.com</a></p>
       <p>Antwortzeit: innerhalb von 3 Werktagen.</p>
     </section>
 
@@ -86,7 +86,7 @@
       <form onsubmit="return handleReport(event)">
         <label>
           E-Mail (optional)
-          <input type="email" id="email" placeholder="dein.name@example.com">
+          <input type="email" id="email" placeholder="leo.rosskothen@icloud.com">
         </label>
         <label>
           Betreff
@@ -104,7 +104,7 @@
           const email = document.getElementById('email').value.trim();
           const subj = document.getElementById('subject').value.trim();
           const body = document.getElementById('body').value.trim();
-          const to = 'DEINE-EMAIL@BEISPIEL.DE'; // anpassen
+          const to = 'leo.rosskothen@icloud.com'; // anpassen
           const hdr = email ? `Reporter: ${email}\n\n` : '';
           const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent('[WBGT] ' + subj)}&body=${encodeURIComponent(hdr + body)}`;
           window.location.href = mailto;
@@ -121,8 +121,8 @@
     <section aria-labelledby="links">
       <h2 id="links">Recht</h2>
       <ul>
-        <li><a href="https://DEINNAME.github.io/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a></li>
-        <li><a href="https://DEINNAME.github.io/impressum/" target="_blank" rel="noopener">Impressum</a></li>
+        <li><a href="https://Thomascock113.github.io/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a></li>
+        <li><a href="https://Thomascock113.github.io/impressum/" target="_blank" rel="noopener">Impressum</a></li>
       </ul>
     </section>
 
